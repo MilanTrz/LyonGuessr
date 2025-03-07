@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "809235595974",
+    "project_id": "lyonguessr",
+    "storage_bucket": "lyonguessr.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:809235595974:android:c14e57a2c1e29028c28dc7",
+        "android_client_info": {
+          "package_name": "com.example.lyonguessr"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBOsN0rBXQWLa3sskFTxa9APGJzcwLP4Xs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

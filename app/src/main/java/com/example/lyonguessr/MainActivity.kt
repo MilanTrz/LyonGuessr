@@ -12,10 +12,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.lyonguessr.ui.theme.LyonGuessrTheme
-
+import com.google.firebase.Firebase
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.auth
+import retrofit2.http.GET
+lateinit var auth: FirebaseAuth
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        auth = Firebase.auth
         super.onCreate(savedInstanceState)
+        val currentUser = auth.currentUser
+        if (currentUser !=null){
+            //pass
+        }
         enableEdgeToEdge()
         setContent {
             LyonGuessrTheme {
@@ -30,12 +39,15 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
     Text(
         text = "Hello $name!",
         modifier = modifier
+
     )
+
 }
 
 @Preview(showBackground = true)
