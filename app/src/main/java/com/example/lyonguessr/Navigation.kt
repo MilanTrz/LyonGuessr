@@ -21,5 +21,6 @@ fun Navigation(modifier: Modifier = Modifier,authViewModel: AuthViewModel){
         composable("home"){
             HomeView(modifier,navController,authViewModel)
         }
+
     }  )
 }

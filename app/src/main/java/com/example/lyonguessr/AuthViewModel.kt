@@ -28,7 +28,7 @@ class AuthViewModel: ViewModel() {
                 if (task.isSuccessful){
                     authstate.value = AuthState.Authentificated
                 }else{
-                    authstate.value = AuthState.Error(task.exception?.message?:"Error lol")
+                    authstate.value = AuthState.Error(task.exception?.message?:"Error lors de la connexion")
                 }
 
 
@@ -41,11 +41,15 @@ class AuthViewModel: ViewModel() {
                 if (task.isSuccessful){
                     authstate.value = AuthState.Authentificated
                 }else{
-                    authstate.value = AuthState.Error(task.exception?.message?:"Error lol")
+                    authstate.value = AuthState.Error(task.exception?.message?:"Error lors de l'inscription")
                 }
 
 
             }
+    }
+    fun logout() {
+        FirebaseAuth.getInstance().signOut()
+        authstate.value = AuthState.Unauthentificated
     }
 }
 sealed class AuthState{
