@@ -78,6 +78,8 @@ dependencies {
     implementation("com.google.firebase:firebase-analytics")
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.firebase:firebase-firestore")
+    implementation(libs.play.services.maps)
+    implementation(libs.maps.compose)
 
 
 }
