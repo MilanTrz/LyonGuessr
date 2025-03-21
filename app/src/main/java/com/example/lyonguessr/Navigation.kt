@@ -7,6 +7,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.lyonguessr.view.HomeView
 import com.example.lyonguessr.view.LoginView
+import com.example.lyonguessr.view.StatistiquesView
 
 @Composable
 fun Navigation(modifier: Modifier = Modifier,authViewModel: AuthViewModel){
@@ -20,6 +21,9 @@ fun Navigation(modifier: Modifier = Modifier,authViewModel: AuthViewModel){
         }
         composable("home"){
             HomeView(modifier,navController,authViewModel)
+        }
+        composable("statistiques"){
+            StatistiquesView(modifier,navController,authViewModel)
         }
 
     }  )

@@ -58,7 +58,7 @@ fun HomeView(modifier: Modifier = Modifier, navController: NavController, authVi
             Spacer(modifier = Modifier.height(8.dp))
             Row {
                 Button(
-                    onClick = { navController.navigate("login") }
+                    onClick = { navController.navigate("statistiques") }
                 ) {
                     Text("Statistiques")
                 }
