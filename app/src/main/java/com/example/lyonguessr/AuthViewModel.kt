@@ -36,7 +36,6 @@ class AuthViewModel: ViewModel() {
                     authstate.value = AuthState.Error(task.exception?.message?:"Error lors de la connexion")
                 }
 
-
             }
     }
     fun signup(email:String,mdp:String,pseudo:String){
@@ -65,11 +64,14 @@ class AuthViewModel: ViewModel() {
             }
     }
     fun logout() {
-        FirebaseAuth.getInstance().signOut()
         authstate.value = AuthState.Unauthentificated
+        auth.signOut()
     }
     fun getPseudo(): String? {
-        return auth?.currentUser?.displayName
+        return auth.currentUser?.displayName
+    }
+    fun getID(): String?{
+        return auth.currentUser?.uid
     }
 }
 sealed class AuthState{
