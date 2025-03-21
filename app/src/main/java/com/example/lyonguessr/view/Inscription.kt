@@ -38,13 +38,21 @@ import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.auth
+import com.google.firebase.firestore.firestore
+
 
 @Composable
 fun Inscription(modifier: Modifier = Modifier, navController: NavController, authViewModel: AuthViewModel){
     var email by remember { mutableStateOf("") }
     var mdp by remember { mutableStateOf("") }
+    var pseudo by remember { mutableStateOf("") }
     val authState = authViewModel.authState.observeAsState()
     val context = LocalContext.current
+    val db = Firebase.firestore
+
+
+
+
     LaunchedEffect(authState.value) {
         when(authState.value){
             is AuthState.Authentificated -> navController.navigate("home")
@@ -60,12 +68,14 @@ fun Inscription(modifier: Modifier = Modifier, navController: NavController, aut
     ) {
         Text(text = "Page d'inscription",fontSize = 32.sp)
         Spacer(modifier = Modifier.height(16.dp))
+        TextField(value = pseudo, onValueChange = {pseudo = it}, label = {Text(text = "Pseudonyme")} )
+        Spacer(modifier = Modifier.height(16.dp))
         TextField(value = email, onValueChange = {email = it}, label = {Text(text = "Email")} )
         Spacer(modifier = Modifier.height(16.dp))
         TextField(value = mdp, onValueChange = {mdp = it},label = {Text(text = "MotDePasse")} )
         Spacer(modifier = Modifier.height(16.dp))
         Button(onClick = {
-            authViewModel.signup(email, mdp)
+            authViewModel.signup(email, mdp,pseudo)
         }) {
             Text(text = "Inscription")
         }

@@ -49,7 +49,7 @@ fun HomeView(modifier: Modifier = Modifier, navController: NavController, authVi
             verticalArrangement = Arrangement.Top,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text("Bienvenue Tiakin")
+            Text("Bienvenue " + authViewModel.getPseudo())
             Spacer(modifier = Modifier.height(8.dp))
             Image(
                 painter = painterResource(id = R.drawable.logomobile),
