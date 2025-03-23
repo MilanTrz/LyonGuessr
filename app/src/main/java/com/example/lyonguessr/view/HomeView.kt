@@ -64,7 +64,7 @@ fun HomeView(modifier: Modifier = Modifier, navController: NavController, authVi
                 }
                 Spacer(modifier = Modifier.width(8.dp))
                 Button(
-                    onClick = { navController.navigate("signup") }
+                    onClick = { navController.navigate("createGame") }
                 ) {
                     Text("Créer Une Partie")
                 }

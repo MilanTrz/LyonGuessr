@@ -34,19 +34,17 @@ import androidx.compose.runtime.setValue
 @Composable
 fun StatistiquesView(modifier: Modifier = Modifier, navController: NavController, authViewModel: AuthViewModel) {
     val db = Firebase.firestore
-    var nbParties by remember{mutableStateOf("")}
-    var nbPointsMoyen by remember{mutableStateOf("")}
-    var nbPointsMax by remember{mutableStateOf("")}
-    var TempsJeu by remember{mutableStateOf("")}
+    var nbParties by remember{mutableStateOf("0")}
+    var nbPointsMoyen by remember{mutableStateOf("0")}
+    var nbPointsMax by remember{mutableStateOf("0")}
     val document = db.collection("statistiques").document(authViewModel.getID().toString())
     Log.d("ProblemeIden","Identifiant :" + authViewModel.getID().toString() )
     document.get().addOnCompleteListener{ task ->
         if (task.isSuccessful){
             val doc = task.result
-            nbParties = doc.get("NbParties").toString()
-            nbPointsMoyen = doc.get("PointsMoyen").toString()
-            nbPointsMax = doc.get("NombrePointsMax").toString()
-            TempsJeu = doc.get("Temps de jeu").toString()
+            nbParties = (doc.get("NbParties") ?: "0").toString()
+            nbPointsMoyen = (doc.get("PointsMoyen") ?: "0").toString()
+            nbPointsMax = (doc.get("NombrePointsMax") ?: "0").toString()
             Log.d("FirebaseStat", "Cached document data: ${doc?.data}")
         } else {
             Log.e("FirebaseStat", "Cached get failed: ", task.exception)
@@ -67,17 +65,15 @@ fun StatistiquesView(modifier: Modifier = Modifier, navController: NavController
             Text(text = "Vos Statistiques", fontSize = 32.sp, fontFamily = FontFamily.SansSerif)
             Spacer(modifier = Modifier.height(16.dp))
 
-            Text(text = "Nombre de parties :" +  nbParties)
+            Text(text = "Nombre de parties : $nbParties")
             Spacer(modifier = Modifier.height(16.dp))
 
-            Text(text = "Points Moyen:" + nbPointsMoyen)
+            Text(text = "Points Moyen: $nbPointsMoyen")
             Spacer(modifier = Modifier.height(16.dp))
 
-            Text(text = "Nombre de points max :" + nbPointsMax)
+            Text(text = "Nombre de points max : $nbPointsMax")
             Spacer(modifier = Modifier.height(16.dp))
 
-            Text(text = "Temps de jeu:" + TempsJeu)
-            Spacer(modifier = Modifier.height(16.dp))
 
             Button(
                 onClick = { navController.navigate("home") }

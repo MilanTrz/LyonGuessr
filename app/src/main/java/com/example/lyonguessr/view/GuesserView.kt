@@ -1,5 +1,6 @@
 package com.example.lyonguessr.view
 
+import android.util.Log
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
@@ -30,10 +31,13 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.zIndex
+import androidx.navigation.NavController
+import com.google.android.gms.maps.StreetViewPanorama
 import com.google.android.gms.maps.StreetViewPanoramaView
 import com.google.android.gms.maps.model.BitmapDescriptorFactory
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.StreetViewPanoramaLocation
 import com.google.maps.android.compose.GoogleMap
 import com.google.maps.android.compose.MapProperties
 import com.google.maps.android.compose.MapType
@@ -47,6 +51,7 @@ import kotlin.random.Random
 @Composable
 fun LyonGuesserGame(
     modifier: Modifier = Modifier,
+    navController: NavController,
     showStreetNames: Boolean = true,
     allowStreetMovement: Boolean = true,
     allowStreetRotation: Boolean = true,
@@ -86,6 +91,15 @@ fun LyonGuesserGame(
                         panorama.isUserNavigationEnabled = allowStreetMovement
                         panorama.isPanningGesturesEnabled = allowStreetRotation
                         panorama.isZoomGesturesEnabled = allowStreetZoom
+                        panorama.setOnStreetViewPanoramaChangeListener { location: StreetViewPanoramaLocation? ->
+                            if (location != null) {
+                                currentLocation = location.position
+                            } else {
+                                Log.d("StreetView", "Location not found")
+                                currentLocation = randomLyonLocation(lyonBounds)
+                                panorama.setPosition(currentLocation)
+                            }
+                        }
                     }
                 }
             },
@@ -249,17 +263,12 @@ fun LyonGuesserGame(
                                             roundCount++
                                             isMapExpanded = false
                                         } else {
-                                            currentLocation = randomLyonLocation(lyonBounds)
-                                            guessLocation = null
-                                            score = 0
-                                            isGuessing = true
-                                            roundCount = 1
-                                            isMapExpanded = false
+                                            navController.navigate("endGame/$score")
                                         }
                                     },
                                     modifier = Modifier.align(Alignment.End)
                                 ) {
-                                    Text(if (roundCount < totalRounds) "Prochaine manche" else "Nouvelle Partie")
+                                    Text(if (roundCount < totalRounds) "Prochaine manche" else "Fin de la partie")
                                 }
                             }
                         }
@@ -275,7 +284,7 @@ fun LyonGuesserGame(
                     .fillMaxWidth()
                     .align(Alignment.BottomStart)
                     .padding(16.dp)
-                    .padding(end = 216.dp) // Leave space for minimap
+                    .padding(end = 216.dp)
             ) {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
@@ -306,11 +315,7 @@ fun LyonGuesserGame(
                                     isGuessing = true
                                     roundCount++
                                 } else {
-                                    currentLocation = randomLyonLocation(lyonBounds)
-                                    guessLocation = null
-                                    score = 0
-                                    isGuessing = true
-                                    roundCount = 1
+
                                 }
                             },
                             modifier = Modifier.align(Alignment.End)
