@@ -14,7 +14,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import com.example.lyonguessr.R
+import com.tiakor.lyonguessr.R
 
 @Composable
 fun CreateGameView(modifier: Modifier = Modifier, navController: NavController) {

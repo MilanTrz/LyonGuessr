@@ -30,6 +30,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import com.tiakor.lyonguessr.R
 import com.tiakor.lyonguessr.model.AuthState
 import com.tiakor.lyonguessr.model.AuthViewModel
 

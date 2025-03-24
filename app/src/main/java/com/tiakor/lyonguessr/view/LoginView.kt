@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.tiakor.lyonguessr.model.AuthState
 import com.tiakor.lyonguessr.model.AuthViewModel
-import com.example.lyonguessr.R
+import com.tiakor.lyonguessr.R
 
 @Composable
 fun LoginView(modifier: Modifier = Modifier,navController: NavController,authViewModel: AuthViewModel){

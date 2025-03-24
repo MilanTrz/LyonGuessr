@@ -5,16 +5,22 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Place
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -28,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.zIndex
@@ -44,6 +51,7 @@ import com.google.maps.android.compose.Marker
 import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.Polyline
 import com.google.maps.android.compose.rememberCameraPositionState
+import com.tiakor.lyonguessr.R
 import kotlin.math.round
 import kotlin.random.Random
 
@@ -68,6 +76,8 @@ fun LyonGuesserGame(
     }
 
     var currentLocation by remember { mutableStateOf(randomLyonLocation(lyonBounds)) }
+    var streetViewPanorama by remember { mutableStateOf<com.google.android.gms.maps.StreetViewPanorama?>(null) }
+    var initialLocation by remember { mutableStateOf(currentLocation) }
     var guessLocation by remember { mutableStateOf<LatLng?>(null) }
     var score by remember { mutableIntStateOf(0) }
     var roundScore by remember { mutableIntStateOf(0) }
@@ -85,6 +95,7 @@ fun LyonGuesserGame(
                 StreetViewPanoramaView(ctx).apply {
                     onCreate(null)
                     getStreetViewPanoramaAsync { panorama ->
+                        streetViewPanorama = panorama
                         panorama.setPosition(currentLocation)
                         panorama.isStreetNamesEnabled = showStreetNames
                         panorama.isUserNavigationEnabled = allowStreetMovement
@@ -111,6 +122,25 @@ fun LyonGuesserGame(
                 }
             }
         )
+
+        Button(
+            onClick = {
+                streetViewPanorama?.setPosition(initialLocation)
+            },
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(16.dp)
+                .size(48.dp)
+                .zIndex(11f),
+            contentPadding = PaddingValues(0.dp),
+        ) {
+            Icon(
+                painter = painterResource(id = R.drawable.baseline_place_24),
+                contentDescription = "Retour position initiale",
+                modifier = Modifier.size(30.dp),
+                tint = Color.White
+            )
+        }
 
         // gère la reduction de map si elle est grande
         if (isMapExpanded) {
@@ -152,12 +182,12 @@ fun LyonGuesserGame(
                     isMyLocationEnabled = false
                 ),
                 onMapClick = { clickedLocation ->
-                    if (isGuessing) {
-                        if(isMapExpanded) {
+                    if(isMapExpanded) {
+                        if (isGuessing) {
                             guessLocation = clickedLocation
-                        } else {
-                            isMapExpanded = true
                         }
+                    } else {
+                        isMapExpanded = true
                     }
                 }
             ) {
@@ -170,14 +200,14 @@ fun LyonGuesserGame(
 
                 if (!isGuessing) {
                     Marker(
-                        state = MarkerState(position = currentLocation),
+                        state = MarkerState(position = initialLocation),
                         title = "Emplacement actuel",
                         icon = BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_GREEN)
                     )
 
                     guessLocation?.let { guess ->
                         Polyline(
-                            points = listOf(currentLocation, guess),
+                            points = listOf(initialLocation, guess),
                             color = Color.Red,
                             width = 5f
                         )
@@ -216,7 +246,7 @@ fun LyonGuesserGame(
                                 Button(
                                     onClick = {
                                         guessLocation?.let {
-                                            distance = distance(currentLocation, it)
+                                            distance = distance(initialLocation, it)
                                             roundScore = score(distance)
                                             score += roundScore
                                             isGuessing = false
@@ -257,6 +287,7 @@ fun LyonGuesserGame(
                                     onClick = {
                                         if (roundCount < totalRounds) {
                                             currentLocation = randomLyonLocation(lyonBounds)
+                                            initialLocation = currentLocation
                                             guessLocation = null
                                             isGuessing = true
                                             roundCount++
@@ -310,6 +341,7 @@ fun LyonGuesserGame(
                             onClick = {
                                 if (roundCount < totalRounds) {
                                     currentLocation = randomLyonLocation(lyonBounds)
+                                    initialLocation = currentLocation
                                     guessLocation = null
                                     isGuessing = true
                                     roundCount++

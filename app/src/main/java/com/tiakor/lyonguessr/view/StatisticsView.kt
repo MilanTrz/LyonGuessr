@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.tiakor.lyonguessr.model.AuthViewModel
-import com.example.lyonguessr.R
+import com.tiakor.lyonguessr.R
 import com.google.firebase.Firebase
 import com.google.firebase.firestore.firestore
 import androidx.compose.runtime.setValue

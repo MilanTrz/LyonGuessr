@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.tiakor.lyonguessr.model.AuthState
 import com.tiakor.lyonguessr.model.AuthViewModel
-import com.example.lyonguessr.R
+import com.tiakor.lyonguessr.R
 
 @Composable
 fun HomeView(modifier: Modifier = Modifier, navController: NavController, authViewModel: AuthViewModel){

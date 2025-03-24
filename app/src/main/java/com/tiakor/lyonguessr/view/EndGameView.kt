@@ -21,7 +21,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import com.example.lyonguessr.R
+import com.tiakor.lyonguessr.R
 import androidx.compose.runtime.LaunchedEffect
 import com.tiakor.lyonguessr.model.AuthViewModel
 import com.google.firebase.Firebase
