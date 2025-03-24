@@ -1,4 +1,4 @@
-package com.example.lyonguessr
+package com.tiakor.lyonguessr
 
 import org.junit.Test
 

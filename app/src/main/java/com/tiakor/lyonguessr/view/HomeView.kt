@@ -1,6 +1,5 @@
-package com.example.lyonguessr.view
+package com.tiakor.lyonguessr.view
 
-import android.widget.ImageView
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,8 +20,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import com.example.lyonguessr.AuthState
-import com.example.lyonguessr.AuthViewModel
+import com.tiakor.lyonguessr.model.AuthState
+import com.tiakor.lyonguessr.model.AuthViewModel
 import com.example.lyonguessr.R
 
 @Composable

@@ -1,4 +1,4 @@
-package com.example.lyonguessr.ui.theme
+package com.tiakor.lyonguessr.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle

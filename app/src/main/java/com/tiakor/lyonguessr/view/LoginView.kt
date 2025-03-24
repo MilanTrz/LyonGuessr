@@ -1,4 +1,4 @@
-package com.example.lyonguessr.view
+package com.tiakor.lyonguessr.view
 
 import android.widget.Toast
 import androidx.compose.foundation.Image
@@ -9,13 +9,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -34,8 +31,8 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import com.example.lyonguessr.AuthState
-import com.example.lyonguessr.AuthViewModel
+import com.tiakor.lyonguessr.model.AuthState
+import com.tiakor.lyonguessr.model.AuthViewModel
 import com.example.lyonguessr.R
 
 @Composable
@@ -88,7 +85,11 @@ fun LoginView(modifier: Modifier = Modifier,navController: NavController,authVie
                 label = { Text(text = "Mot De Passe",fontFamily = FontFamily.SansSerif) })
             Spacer(modifier = Modifier.height(16.dp))
             Button(onClick = {
-                authViewModel.login(email, mdp)
+                if(email.isEmpty() || mdp.isEmpty()){
+                    Toast.makeText(context, "Veuillez remplir tous les champs", Toast.LENGTH_SHORT).show()
+                } else {
+                    authViewModel.login(email, mdp)
+                }
             }) {
                 Text(text = "Connexion",fontFamily = FontFamily.SansSerif)
             }

@@ -1,13 +1,11 @@
-package com.example.lyonguessr
+package com.tiakor.lyonguessr.model
 
 import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.userProfileChangeRequest
-import com.google.firebase.firestore.firestore
 
 class AuthViewModel: ViewModel() {
     private val auth : FirebaseAuth = FirebaseAuth.getInstance()
@@ -33,7 +31,8 @@ class AuthViewModel: ViewModel() {
                 if (task.isSuccessful){
                     authstate.value = AuthState.Authentificated
                 }else{
-                    authstate.value = AuthState.Error(task.exception?.message?:"Error lors de la connexion")
+                    authstate.value =
+                        AuthState.Error(task.exception?.message ?: "Error lors de la connexion")
                 }
 
             }
@@ -57,7 +56,8 @@ class AuthViewModel: ViewModel() {
                             }
                         })
                 }else{
-                    authstate.value = AuthState.Error(task.exception?.message?:"Error lors de l'inscription")
+                    authstate.value =
+                        AuthState.Error(task.exception?.message ?: "Error lors de l'inscription")
                 }
 
 

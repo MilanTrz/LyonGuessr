@@ -1,33 +1,18 @@
 package com.example.lyonguessr
 
-import android.app.AlertDialog
-import android.content.ContentValues.TAG
-import android.graphics.Color
-import android.os.Bundle
-import android.util.Log
 import android.widget.Toast
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldColors
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -42,21 +27,15 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import com.example.lyonguessr.ui.theme.LyonGuessrTheme
-import com.google.firebase.Firebase
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.FirebaseUser
-import com.google.firebase.auth.auth
-import com.google.firebase.firestore.firestore
-
+import com.tiakor.lyonguessr.model.AuthState
+import com.tiakor.lyonguessr.model.AuthViewModel
 
 
 @Composable
-fun Inscription(modifier: Modifier = Modifier, navController: NavController, authViewModel: AuthViewModel){
+fun RegisterView(modifier: Modifier = Modifier, navController: NavController, authViewModel: AuthViewModel){
     var email by remember { mutableStateOf("") }
     var mdp by remember { mutableStateOf("") }
     var pseudo by remember { mutableStateOf("") }
@@ -114,7 +93,11 @@ fun Inscription(modifier: Modifier = Modifier, navController: NavController, aut
                 label = { Text(text = "Mot De Passe") })
             Spacer(modifier = Modifier.height(16.dp))
             Button(onClick = {
-                authViewModel.signup(email, mdp, pseudo)
+                if(email.isEmpty() || mdp.isEmpty() || pseudo.isEmpty()){
+                    Toast.makeText(context, "Veuillez remplir tous les champs", Toast.LENGTH_SHORT).show()
+                } else {
+                    authViewModel.signup(email, mdp, pseudo)
+                }
             }) {
                 Text(text = "Inscription")
             }

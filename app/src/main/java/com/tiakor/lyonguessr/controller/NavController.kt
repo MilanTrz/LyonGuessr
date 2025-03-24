@@ -1,4 +1,4 @@
-package com.example.lyonguessr
+package com.tiakor.lyonguessr.controller
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -7,12 +7,14 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.example.lyonguessr.view.CreateGameView
-import com.example.lyonguessr.view.EndGame
-import com.example.lyonguessr.view.HomeView
-import com.example.lyonguessr.view.LoginView
-import com.example.lyonguessr.view.LyonGuesserGame
-import com.example.lyonguessr.view.StatistiquesView
+import com.example.lyonguessr.RegisterView
+import com.tiakor.lyonguessr.model.AuthViewModel
+import com.tiakor.lyonguessr.view.CreateGameView
+import com.tiakor.lyonguessr.view.EndGame
+import com.tiakor.lyonguessr.view.HomeView
+import com.tiakor.lyonguessr.view.LoginView
+import com.tiakor.lyonguessr.view.LyonGuesserGame
+import com.tiakor.lyonguessr.view.StatisticsView
 
 @Composable
 fun Navigation(modifier: Modifier = Modifier,authViewModel: AuthViewModel){
@@ -22,13 +24,13 @@ fun Navigation(modifier: Modifier = Modifier,authViewModel: AuthViewModel){
             LoginView(modifier,navController,authViewModel)
         }
         composable("signup"){
-            Inscription(modifier,navController,authViewModel)
+            RegisterView(modifier,navController,authViewModel)
         }
         composable("home"){
             HomeView(modifier,navController,authViewModel)
         }
         composable("statistiques"){
-            StatistiquesView(modifier,navController,authViewModel)
+            StatisticsView(modifier,navController,authViewModel)
         }
         composable("createGame"){
             CreateGameView(modifier,navController)

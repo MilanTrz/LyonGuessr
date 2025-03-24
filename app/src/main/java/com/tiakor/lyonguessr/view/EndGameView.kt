@@ -1,4 +1,4 @@
-package com.example.lyonguessr.view
+package com.tiakor.lyonguessr.view
 
 import android.util.Log
 import androidx.compose.foundation.Image
@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.lyonguessr.R
 import androidx.compose.runtime.LaunchedEffect
-import com.example.lyonguessr.AuthViewModel
+import com.tiakor.lyonguessr.model.AuthViewModel
 import com.google.firebase.Firebase
 import com.google.firebase.firestore.firestore
 

@@ -8,11 +8,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.lyonguessr"
+    namespace = "com.tiakor.lyonguessr"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.example.lyonguessr"
+        applicationId = "com.tiakor.lyonguessr"
         minSdk = 24
         targetSdk = 35
         versionCode = 1

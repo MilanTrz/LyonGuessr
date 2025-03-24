@@ -1,6 +1,5 @@
-package com.example.lyonguessr.ui.theme
+package com.tiakor.lyonguessr.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme

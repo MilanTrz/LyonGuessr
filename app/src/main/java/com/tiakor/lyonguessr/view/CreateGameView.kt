@@ -1,4 +1,4 @@
-package com.example.lyonguessr.view
+package com.tiakor.lyonguessr.view
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
