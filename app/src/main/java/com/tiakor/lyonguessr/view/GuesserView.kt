@@ -77,7 +77,7 @@ fun LyonGuesserGame(
 
     var currentLocation by remember { mutableStateOf(randomLyonLocation(lyonBounds)) }
     var streetViewPanorama by remember { mutableStateOf<com.google.android.gms.maps.StreetViewPanorama?>(null) }
-    var initialLocation by remember { mutableStateOf(currentLocation) }
+    var hasInitialLocationBeenSet by remember { mutableStateOf(false) }
     var guessLocation by remember { mutableStateOf<LatLng?>(null) }
     var score by remember { mutableIntStateOf(0) }
     var roundScore by remember { mutableIntStateOf(0) }
@@ -103,7 +103,11 @@ fun LyonGuesserGame(
                         panorama.isZoomGesturesEnabled = allowStreetZoom
                         panorama.setOnStreetViewPanoramaChangeListener { location: StreetViewPanoramaLocation? ->
                             if (location != null) {
-                                currentLocation = location.position
+                                if(!hasInitialLocationBeenSet) {
+                                    currentLocation = location.position
+                                    hasInitialLocationBeenSet = true
+                                    Log.d("StreetView", "Good location set")
+                                }
                             } else {
                                 Log.d("StreetView", "Location not found")
                                 currentLocation = randomLyonLocation(lyonBounds)
@@ -125,7 +129,7 @@ fun LyonGuesserGame(
 
         Button(
             onClick = {
-                streetViewPanorama?.setPosition(initialLocation)
+                streetViewPanorama?.setPosition(currentLocation)
             },
             modifier = Modifier
                 .align(Alignment.TopEnd)
@@ -200,14 +204,14 @@ fun LyonGuesserGame(
 
                 if (!isGuessing) {
                     Marker(
-                        state = MarkerState(position = initialLocation),
+                        state = MarkerState(position = currentLocation),
                         title = "Emplacement actuel",
                         icon = BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_GREEN)
                     )
 
                     guessLocation?.let { guess ->
                         Polyline(
-                            points = listOf(initialLocation, guess),
+                            points = listOf(currentLocation, guess),
                             color = Color.Red,
                             width = 5f
                         )
@@ -246,7 +250,7 @@ fun LyonGuesserGame(
                                 Button(
                                     onClick = {
                                         guessLocation?.let {
-                                            distance = distance(initialLocation, it)
+                                            distance = distance(currentLocation, it)
                                             roundScore = score(distance)
                                             score += roundScore
                                             isGuessing = false
@@ -287,11 +291,11 @@ fun LyonGuesserGame(
                                     onClick = {
                                         if (roundCount < totalRounds) {
                                             currentLocation = randomLyonLocation(lyonBounds)
-                                            initialLocation = currentLocation
                                             guessLocation = null
                                             isGuessing = true
                                             roundCount++
                                             isMapExpanded = false
+                                            hasInitialLocationBeenSet = false
                                         } else {
                                             navController.navigate("endGame/$score")
                                         }
@@ -341,17 +345,17 @@ fun LyonGuesserGame(
                             onClick = {
                                 if (roundCount < totalRounds) {
                                     currentLocation = randomLyonLocation(lyonBounds)
-                                    initialLocation = currentLocation
                                     guessLocation = null
                                     isGuessing = true
                                     roundCount++
+                                    hasInitialLocationBeenSet = false
                                 } else {
-
+                                    navController.navigate("endGame/$score")
                                 }
                             },
                             modifier = Modifier.align(Alignment.End)
                         ) {
-                            Text(if (roundCount < totalRounds) "Prochaine manche" else "Nouvelle Partie")
+                            Text(if (roundCount < totalRounds) "Prochaine manche" else "Fin de la partie")
                         }
                     }
                 }
