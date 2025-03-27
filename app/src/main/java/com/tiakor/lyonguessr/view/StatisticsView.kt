@@ -7,8 +7,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -27,6 +31,8 @@ import com.tiakor.lyonguessr.R
 import com.google.firebase.Firebase
 import com.google.firebase.firestore.firestore
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.font.FontWeight
+
 @Composable
 fun StatisticsView(modifier: Modifier = Modifier, navController: NavController, authViewModel: AuthViewModel) {
     val db = Firebase.firestore
@@ -54,28 +60,46 @@ fun StatisticsView(modifier: Modifier = Modifier, navController: NavController, 
             contentScale = ContentScale.Crop
         )
         Column(
-            modifier = modifier.fillMaxSize(),
+            modifier = modifier.fillMaxSize().padding(16.dp),
             verticalArrangement = Arrangement.Top,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text(text = "Vos Statistiques", fontSize = 32.sp, fontFamily = FontFamily.SansSerif)
+            Text(
+                text = "Vos Statistiques",
+                fontSize = 32.sp,
+                fontFamily = FontFamily.SansSerif,
+                modifier = Modifier.padding(bottom = 24.dp),
+                style = MaterialTheme.typography.headlineMedium
+            )
             Spacer(modifier = Modifier.height(16.dp))
 
-            Text(text = "Nombre de parties : $nbParties")
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Text(text = "Points Moyen: $nbPointsMoyen")
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Text(text = "Nombre de points max : $nbPointsMax")
-            Spacer(modifier = Modifier.height(16.dp))
+            StatItem(title = "Nombre de parties :", value = nbParties)
+            StatItem(title = "Points moyen :", value = nbPointsMoyen)
+            StatItem(title = "Nombre de points max :", value = nbPointsMax)
 
 
             Button(
-                onClick = { navController.navigate("home") }
+                onClick = { navController.navigate("home") },
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier.fillMaxWidth().height(50.dp)
             ) {
-                Text("Retour à l'accueil")
+                Text("Retour à l'accueil", fontSize = 18.sp)
             }
         }
+    }
+}
+@Composable
+fun StatItem(title: String, value: String) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier.fillMaxWidth().padding(8.dp)
+    ) {
+        Text(text = title, fontSize = 18.sp, style = MaterialTheme.typography.bodyMedium)
+        Text(
+            text = value,
+            fontSize = 24.sp,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(top = 4.dp)
+        )
     }
 }
